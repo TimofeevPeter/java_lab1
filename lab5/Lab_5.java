@@ -1,3 +1,8 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.*;
+
 public class Lab_5 {
     public static void main (String[] args) {
 
@@ -23,12 +28,51 @@ public class Lab_5 {
         System.out.println("Смена знаменателя на 7. Вызов getRealValue: " + cachedFraction.getRealValue());
         System.out.println();
 
-        Cat cat = new Cat("Великий Аргус III");
-        Meow_int m = new CountMeow(cat);
+        System.out.println("Задача 2.1. Структурные шаблоны");
 
-        MakeMeowAll.makeMeow(m);
-        System.out.println("Кот мяукал " + ((CountMeow) m).getCount() + "раз.");
+        Cat argus = new Cat("Великий Аргус III");
+        CountMeow m = new CountMeow(argus);
+        m.meow();
+        m.meow(3);
+        List<Meow_int> singleCat = new ArrayList<>();
+        singleCat.add(m);
+        MakeMeowAll.makeMeow(singleCat);
+        System.out.println("Кот мяукал " + m.getCount() + " раз.");
+        System.out.println();
 
+        System.out.println("Задача 3.4. Список");
+        List<Integer> list = new ArrayList<>(Arrays.asList(10, 30, 44, 22, 999, 21, 22, 340));
+        System.out.println("Начальный список: " + list);
+        InsertAllValueL.changeList(list, 22);
+        System.out.println("После изменения: " + list);
+        System.out.println();
+
+        System.out.println("Задача 4.6. Мап");
+        Map<String, Abiturent> abiturents = new HashMap<>();
+
+        abiturents.put("Праведников Иннокентий", new Abiturent("Праведников", "Иннокентий", 90, 78, 84));
+        abiturents.put("Простаков Василий", new Abiturent("Простаков", "Василий", 28, 42, 61));
+        abiturents.put("Жнецов Андрей", new Abiturent("Жнецов", "Андрей", 48, 51, 40));
+        abiturents.put("Скачкова Екатерина", new Abiturent("Скачкова", "Екатерина", 80, 88, 84));
+
+        for (Abiturent a : abiturents.values()) {
+            if (a.admitted()) {
+                System.out.println(a.getLastname() + " " + a.getName());
+            }
+        }
+        System.out.println();
+
+
+        System.out.println("Задача 5.8. Сет");
+        try {
+            String text = new String(Files.readAllBytes(Paths.get("RussianPrimer.txt")));
+            List<Character> absents = russianText.findNoLetter((text));
+
+            System.out.println("Количество отсутствующих букв: " + absents.size());
+            System.out.println("Отсутсвующие буквы: " + absents);
+        } catch (IOException e) {
+            System.out.println("Ошибка чтения файла: " + e.getMessage());
+        }
 
 
 
