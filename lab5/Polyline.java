@@ -2,13 +2,13 @@ import java.util.List;
 
 public class Polyline {
 
-    private final List<ru.timofeev.point.Point> points;
+    private final List<Point> points;
 
-    public Polyline(List<ru.timofeev.point.Point> points) {
+    public Polyline(List<Point> points) {
         this.points = points;
     }
 
-    public List<ru.timofeev.point.Point> getPoints() {
+    public List<Point> getPoints() {
         return points;
     }
 
