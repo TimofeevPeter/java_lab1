@@ -86,12 +86,12 @@ public class Lab_5 {
 
         System.out.println("Задача 7.1. Стрим");
         List<ru.timofeev.point.Point> points = Arrays.asList(
-                new ru.timofeev.point.Point(3, -123),
-                new ru.timofeev.point.Point(-135, 14),
-                new ru.timofeev.point.Point(0, 0),
-                new ru.timofeev.point.Point(124, 0),
-                new ru.timofeev.point.Point(0, -96),
-                new ru.timofeev.point.Point(13, 765)
+                new point.Point(3, -123),
+                new point.Point(-135, 14),
+                new point.Point(0, 0),
+                new point.Point(124, 0),
+                new point.Point(0, -96),
+                new point.Point(13, 765)
         );
 
         System.out.println("Исходный список: " + points);
