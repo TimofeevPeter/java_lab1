@@ -69,19 +69,48 @@ public class Lab_5 {
             List<Character> absents = russianText.findNoLetter((text));
 
             System.out.println("Количество отсутствующих букв: " + absents.size());
-            System.out.println("Отсутсвующие буквы: " + absents);
+            System.out.println("Отсутствующие буквы: " + absents);
         } catch (IOException e) {
             System.out.println("Ошибка чтения файла: " + e.getMessage());
         }
 
+        System.out.println();
+
+        System.out.println("Задача 6.2. Очередь");
+        List<Integer> listque = new ArrayList<>(Arrays.asList(1, 2, 3));
+        Queue<Integer> queue = ListQueue.build((listque));
+        System.out.println("Исходный список: " + listque);
+        System.out.println("Очередь: " + queue);
+
+        System.out.println();
+
+        System.out.println("Задача 7.1. Стрим");
+        List<ru.timofeev.point.Point> points = Arrays.asList(
+                new ru.timofeev.point.Point(3, -123),
+                new ru.timofeev.point.Point(-135, 14),
+                new ru.timofeev.point.Point(0, 0),
+                new ru.timofeev.point.Point(124, 0),
+                new ru.timofeev.point.Point(0, -96),
+                new ru.timofeev.point.Point(13, 765)
+        );
+
+        System.out.println("Исходный список: " + points);
+        Polyline polyline = PointStream.toPolyline(points);
+        System.out.println("Изменённый список: " +polyline);
 
 
+        System.out.println();
+        System.out.println("Задача 7.2.");
+        try {
+            Map<Integer, List<String>> result = GroupPeople.grouping("people.txt");
 
-
-
-
-
-
+            System.out.println("Сгруппированные люди:");
+            result.forEach((number, name) -> {
+                System.out.println(number + ": " + name);
+            });
+        } catch (IOException e) {
+            System.out.println("Ошибка чтения файла: " + e.getMessage());
+        }
 
     }
 }
