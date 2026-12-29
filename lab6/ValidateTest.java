@@ -16,20 +16,20 @@ class ValidateProcessorTest {
 
     @Test
     void testValidateExtractsClasses() {
-        ValidatedUser user = new ValidatedUser();
-        ValidateProcessor.process(user);
+        ValidatedUser human = new ValidatedUser();
+        ValidateProcessor.process(human);
 
         // Если обработчик выводит в консоль, можно проверить через перехват вывода
-        assertDoesNotThrow(() -> ValidateProcessor.process(user));
+        assertDoesNotThrow(() -> ValidateProcessor.process(human));
     }
 
     @Test
     void testValidateThrowsOnEmptyArray() {
-        EmptyValidatedUser user = new EmptyValidatedUser();
+        EmptyValidatedUser human = new EmptyValidatedUser();
 
         // Проверяем, что при пустом массиве выбрасывается IllegalArgumentException
         assertThrows(IllegalArgumentException.class, () -> {
-            ValidateProcessor.process(user);
+            ValidateProcessor.process(human);
         });
     }
 }

@@ -6,8 +6,8 @@ public class Main {
         Human human = new Human();
         DefaultProcessor.process(human);
 
-        String resaltString = ToStringProcessor.buildToString(human);
-        System.out.println(resaltString);
+        String resultString = ToStringProcessor.buildToString(human);
+        System.out.println(resultString);
 
         ValidateHuman human1 = new ValidateHuman();
         ValidateProcessor.process(human1);
